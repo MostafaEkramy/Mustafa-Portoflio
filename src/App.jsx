@@ -121,7 +121,7 @@ function AnimatedRoutes() {
         <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
 
         {/* Admin */}
-        <Route path="/admin" element={<AdminLogin />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="dashboard" element={<Dashboard />} />

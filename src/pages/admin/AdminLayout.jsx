@@ -25,7 +25,7 @@ export default function AdminLayout() {
     const unsubscribe = onAuthChange((firebaseUser) => {
       setUser(firebaseUser);
       if (!firebaseUser) {
-        navigate('/admin');
+        navigate('/admin/login');
       }
     });
     return () => unsubscribe();
@@ -33,7 +33,7 @@ export default function AdminLayout() {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/admin');
+    navigate('/admin/login');
   };
 
   const menuItems = [
