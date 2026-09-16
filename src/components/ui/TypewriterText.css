@@ -1,0 +1,15 @@
+.typewriter {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.typewriter-text {
+  color: var(--blue-400);
+}
+
+.typewriter-cursor {
+  color: var(--blue-400);
+  font-weight: 300;
+  margin-left: 2px;
+  animation: typewriter-blink 0.8s infinite;
+}

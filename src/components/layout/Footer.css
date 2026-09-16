@@ -1,0 +1,205 @@
+/* ============================================
+   FOOTER — Premium Portfolio Footer
+   ============================================ */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  background: rgba(2, 6, 5, 0.95);
+  border-top: 1px solid rgba(0, 201, 167, 0.08);
+  padding: var(--space-3xl) 0 var(--space-xl);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ---------- Top Content Grid ---------- */
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid rgba(0, 201, 167, 0.06);
+}
+
+/* Brand */
+.footer-logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.footer-tagline {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  margin-top: var(--space-sm);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+/* Quick Links */
+.footer-heading {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav a {
+  font-size: var(--fs-sm);
+  color: var(--text-tertiary);
+  transition: color var(--transition-base), padding-left var(--transition-base);
+}
+
+.footer-nav a:hover {
+  color: var(--accent);
+  padding-left: 6px;
+}
+
+[dir="rtl"] .footer-nav a:hover {
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+/* Social Icons */
+.footer-social {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 201, 167, 0.06);
+  border: 1px solid rgba(0, 201, 167, 0.10);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  transition: all var(--transition-base);
+}
+
+.footer-social a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #010504;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 201, 167, 0.15);
+}
+
+/* ---------- Bottom Bar ---------- */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  padding-top: var(--space-sm);
+}
+
+.footer-bottom > p {
+  color: var(--text-tertiary);
+  font-size: var(--fs-xs);
+}
+
+.footer-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* Admin Link */
+.footer-admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 201, 167, 0.04);
+  border: 1px solid rgba(0, 201, 167, 0.08);
+  transition: all var(--transition-base);
+}
+
+.footer-admin-link:hover {
+  color: var(--accent);
+  border-color: rgba(0, 201, 167, 0.15);
+  background: rgba(0, 201, 167, 0.06);
+}
+
+/* Made With */
+.footer-made {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.heart-icon {
+  color: #ef4444;
+  font-size: 0.75rem;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* { Mustafa Ekramy } styled name */
+.footer-name-highlight {
+  font-family: var(--font-code);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    text-align: center;
+  }
+
+  .footer-tagline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+
+  .footer-nav {
+    align-items: center;
+  }
+
+  .footer-nav a:hover {
+    padding-left: 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+  }
+
+  .footer-bottom-actions {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+}

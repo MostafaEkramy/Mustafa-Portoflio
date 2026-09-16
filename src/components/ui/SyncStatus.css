@@ -1,0 +1,89 @@
+.sync-status {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: var(--z-overlay);
+  opacity: 0;
+  transform: translateY(-20px) scale(0.95);
+  transition: all var(--transition-smooth);
+  pointer-events: none;
+}
+
+.sync-status.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.sync-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(4, 10, 8, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 201, 167, 0.3);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 201, 167, 0.2);
+}
+
+.sync-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.sync-status.syncing .sync-content {
+  color: #00C9A7;
+  border-color: rgba(0, 201, 167, 0.4);
+}
+
+.sync-status.synced .sync-content {
+  color: #10B981;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.sync-status.error .sync-content {
+  color: #EF4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.sync-status.offline .sync-content {
+  color: #F59E0B;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.sync-icon.spinning {
+  animation: spin-slow 1.5s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+[dir="rtl"] .sync-status {
+  right: auto;
+  left: 20px;
+}
+
+@media (max-width: 768px) {
+  .sync-status {
+    top: 15px;
+    right: 15px;
+  }
+  
+  [dir="rtl"] .sync-status {
+    right: auto;
+    left: 15px;
+  }
+  
+  .sync-content {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+  
+  .sync-icon {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,32 @@
+.floating-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-code-symbol {
+  position: absolute;
+  opacity: 0.22;
+  color: #00C9A7;
+  font-weight: 700;
+  user-select: none;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px rgba(0, 201, 167, 0.4);
+}
+
+[data-theme="light"] .floating-code-symbol {
+  opacity: 0.22;
+  color: #00C9A7;
+}
+
+@media (max-width: 768px) {
+  .floating-code-symbol {
+    opacity: 0.15;
+    font-size: 0.9rem !important;
+  }
+}

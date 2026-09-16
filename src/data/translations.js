@@ -1,0 +1,317 @@
+const translations = {
+  en: {
+    // Navigation
+    'nav.home': 'Home',
+    'nav.about': 'About Me',
+    'nav.cv': 'CV',
+    'nav.projects': 'Projects',
+    'nav.achievements': 'Achievements',
+    'nav.contact': 'Contact',
+    'nav.admin': 'Admin',
+
+    // Hero
+    'hero.greeting': 'Hello, I\'m',
+    'hero.name': 'Mustafa Ekramy',
+    'hero.roles': [
+      'Computer & Communications Engineering Student',
+      'AI & Machine Learning Learner',
+      'Frontend & Web Developer'
+    ],
+    'hero.description': 'Computer and Communications Engineering student at Mansoura National University with a strong foundation in programming, web development, Machine Learning, Deep Learning, SQL, and Python. Experienced in building web applications using modern frontend technologies and Firebase, with hands-on practice in data analysis and machine learning workflows. Interested in Artificial Intelligence, Machine Learning Engineering, Generative AI, and LLMs, with a goal of developing production-ready AI solutions.',
+    'hero.downloadCV': 'Download CV',
+    'hero.viewProjects': 'View Projects',
+    'hero.contactMe': 'Contact Me',
+    'hero.scrollDown': 'Scroll Down',
+
+    // About
+    'about.title': 'About Me',
+    'about.subtitle': 'Get to know me better',
+    'about.bio': 'Computer and Communications Engineering student at Mansoura National University with a strong foundation in programming, web development, Machine Learning, Deep Learning, SQL, and Python. Experienced in building web applications using modern frontend technologies and Firebase, with hands-on practice in data analysis and machine learning workflows.',
+    'about.bio2': 'Interested in Artificial Intelligence, Machine Learning Engineering, Generative AI, and LLMs, with a goal of developing production-ready AI solutions.',
+    'about.education': 'Education',
+    'about.university': 'Mansoura National University',
+    'about.faculty': 'Faculty of Engineering',
+    'about.department': 'Computer and Communications Engineering',
+    'about.career': 'Career Goals',
+    'about.careerText': 'My goal is to advance in Artificial Intelligence, Machine Learning Engineering, Generative AI, and LLMs to architect production-ready, impactful intelligent solutions.',
+    'about.learning': 'Currently Learning & Exploring',
+    'about.learningText': 'Machine Learning, Deep Learning, Data Preprocessing (NumPy/Pandas), SQL, Generative AI, and LLMs.',
+    'about.stats.projects': 'Core Projects',
+    'about.stats.skills': 'Technical Skills',
+    'about.stats.certificates': 'Certifications',
+    'about.stats.experience': 'GPA (Out of 4.0)',
+
+    // CV
+    'cv.title': 'My CV',
+    'cv.subtitle': 'Academic & Professional Journey',
+    'cv.education': 'Education',
+    'cv.experience': 'Experience & Activities',
+    'cv.skills': 'Technical Skills',
+    'cv.softSkills': 'Soft Skills',
+    'cv.programmingLanguages': 'Programming Languages',
+    'cv.webDevelopment': 'Web Development',
+    'cv.aiMl': 'AI & Machine Learning',
+    'cv.dataDb': 'Data & Databases',
+    'cv.toolsTech': 'Tools & Technologies',
+    'cv.certificates': 'Certificates',
+    'cv.languages': 'Languages',
+    'cv.downloadCV': 'Download Full CV',
+    'cv.arabic': 'Arabic',
+    'cv.arabicLevel': 'Native',
+    'cv.english': 'English',
+    'cv.englishLevel': 'C1',
+    'cv.german': 'German',
+    'cv.germanLevel': 'B1',
+
+    // Skills
+    'skills.title': 'Technical Skills',
+    'skills.subtitle': 'Technologies & tools I work with',
+    'skills.frontend': 'Frontend & Programming',
+    'skills.learning': 'AI & Machine Learning',
+    'skills.future': 'Generative AI & LLMs',
+
+    // Projects
+    'projects.title': 'My Projects',
+    'projects.subtitle': 'Showcase of my work',
+    'projects.all': 'All',
+    'projects.search': 'Search projects...',
+    'projects.github': 'GitHub',
+    'projects.liveDemo': 'Live Demo',
+    'projects.linkedin': 'LinkedIn',
+    'projects.noResults': 'No projects found matching your search.',
+
+    // Achievements
+    'achievements.title': 'Achievements & Certifications',
+    'achievements.subtitle': 'Recognition and qualifications',
+    'achievements.tab.achievements': 'Achievements',
+    'achievements.tab.certifications': 'Certifications',
+    'achievements.verify': 'Verify Certificate',
+    'achievements.credentialId': 'Credential ID',
+
+    // Contact
+    'contact.title': 'Get In Touch',
+    'contact.subtitle': 'Let\'s work together',
+    'contact.name': 'Your Name',
+    'contact.email': 'Your Email',
+    'contact.subject': 'Subject',
+    'contact.message': 'Your Message',
+    'contact.send': 'Send Message',
+    'contact.sending': 'Sending...',
+    'contact.success': 'Message sent successfully!',
+    'contact.error': 'Failed to send message. Please try again.',
+    'contact.phone': 'Phone',
+    'contact.whatsapp': 'WhatsApp',
+    'contact.location': 'Location',
+    'contact.locationValue': 'Damietta, Egypt',
+    'contact.social': 'Follow Me',
+
+    // Footer
+    'footer.rights': 'All rights reserved.',
+    'footer.madeWith': 'Made with',
+    'footer.by': 'by Mustafa Ekramy',
+    'footer.quickLinks': 'Quick Links',
+
+    // 404
+    'notfound.title': 'Page Not Found',
+    'notfound.description': 'The page you\'re looking for doesn\'t exist or has been moved.',
+    'notfound.goHome': 'Go Back Home',
+
+    // Loader
+    'loader.text': 'LOADING PORTFOLIO',
+
+    // Admin
+    'admin.login': 'Admin Login',
+    'admin.username': 'Username',
+    'admin.password': 'Password',
+    'admin.loginBtn': 'Login',
+    'admin.logout': 'Logout',
+    'admin.dashboard': 'Dashboard',
+    'admin.manageProfile': 'Profile',
+    'admin.manageHero': 'Hero Section',
+    'admin.manageAbout': 'About Section',
+    'admin.manageCV': 'CV Section',
+    'admin.manageSkills': 'Skills',
+    'admin.manageProjects': 'Projects',
+    'admin.manageAchievements': 'Achievements',
+    'admin.manageContact': 'Contact',
+    'admin.manageSEO': 'SEO Settings',
+    'admin.manageTheme': 'Theme',
+    'admin.manageSections': 'Sections',
+    'admin.save': 'Save Changes',
+    'admin.saved': 'Changes saved!',
+    'admin.add': 'Add New',
+    'admin.edit': 'Edit',
+    'admin.delete': 'Delete',
+    'admin.cancel': 'Cancel',
+    'admin.confirm': 'Are you sure?',
+    'admin.backToSite': 'Back to Site',
+    'admin.totalProjects': 'Total Projects',
+    'admin.totalSkills': 'Total Skills',
+    'admin.totalCerts': 'Total Certificates',
+    'admin.totalSections': 'Active Sections',
+
+    // General
+    'general.language': 'العربية',
+    'general.theme.dark': 'Dark Mode',
+    'general.theme.light': 'Light Mode',
+  },
+
+  ar: {
+    // Navigation
+    'nav.home': 'الرئيسية',
+    'nav.about': 'نبذة عني',
+    'nav.cv': 'السيرة الذاتية',
+    'nav.projects': 'المشاريع',
+    'nav.achievements': 'الإنجازات',
+    'nav.contact': 'تواصل معي',
+    'nav.admin': 'لوحة التحكم',
+
+    // Hero
+    'hero.greeting': 'مرحباً، أنا',
+    'hero.name': 'مصطفى إكرامي',
+    'hero.roles': [
+      'طالب هندسة الحاسبات والاتصالات',
+      'باحث ومتعلم الذكاء الاصطناعي وتعلم الآلة',
+      'مطور ويب وواجهات أمامية'
+    ],
+    'hero.description': 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً قوياً في البرمجة وتطوير الويب وتعلم الآلة والتعلم العميق و SQL و Python. من ذوي الخبرة في بناء تطبيقات الويب باستخدام تقنيات الواجهات الأمامية الحديثة و Firebase، مع ممارسة عملية في تحليل البيانات ومسارات تعلم الآلة. مهتم بالذكاء الاصطناعي وهندسة تعلم الآلة والذكاء الاصطناعي التوليدي والنماذج اللغوية الكبيرة (LLMs)، بهدف تطوير حلول ذكاء اصطناعي جاهزة للإنتاج.',
+    'hero.downloadCV': 'تحميل السيرة الذاتية',
+    'hero.viewProjects': 'عرض المشاريع',
+    'hero.contactMe': 'تواصل معي',
+    'hero.scrollDown': 'اسحب للأسفل',
+
+    // About
+    'about.title': 'نبذة عني',
+    'about.subtitle': 'تعرف علي أكثر',
+    'about.bio': 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً قوياً في البرمجة وتطوير الويب وتعلم الآلة والتعلم العميق و SQL و Python. من ذوي الخبرة في بناء تطبيقات الويب باستخدام تقنيات الواجهات الأمامية الحديثة و Firebase، مع ممارسة عملية في تحليل البيانات ومسارات تعلم الآلة.',
+    'about.bio2': 'مهتم بالذكاء الاصطناعي وهندسة تعلم الآلة والذكاء الاصطناعي التوليدي والنماذج اللغوية الكبيرة (LLMs)، بهدف تطوير حلول ذكاء اصطناعي عملية وجاهزة للإنتاج.',
+    'about.education': 'التعليم',
+    'about.university': 'جامعة المنصورة الأهلية',
+    'about.faculty': 'كلية الهندسة',
+    'about.department': 'هندسة الحاسبات والاتصالات',
+    'about.career': 'الأهداف المهنية',
+    'about.careerText': 'هدفي التطور المستمر في الذكاء الاصطناعي وهندسة تعلم الآلة والـ LLMs لبناء حلول ذكية وتطبيقات متقدمة ذات أثر حقيقي.',
+    'about.learning': 'أتعلم وأبحث حالياً',
+    'about.learningText': 'تعلم الآلة، التعلم العميق، معالجة البيانات (NumPy/Pandas)، قواعد بيانات SQL، الذكاء الاصطناعي التوليدي و LLMs.',
+    'about.stats.projects': 'مشاريع رئيسية',
+    'about.stats.skills': 'مهارات تقنية',
+    'about.stats.certificates': 'شهادات معتمدة',
+    'about.stats.experience': 'المعدل GPA (من 4.0)',
+
+    // CV
+    'cv.title': 'السيرة الذاتية',
+    'cv.subtitle': 'المسيرة الأكاديمية والمهنية',
+    'cv.education': 'التعليم الأكاديمي',
+    'cv.experience': 'الخبرات والأنشطة',
+    'cv.skills': 'المهارات التقنية',
+    'cv.softSkills': 'المهارات الشخصية',
+    'cv.programmingLanguages': 'لغات البرمجة',
+    'cv.webDevelopment': 'تطوير الويب',
+    'cv.aiMl': 'الذكاء الاصطناعي وتعلم الآلة',
+    'cv.dataDb': 'البيانات وقواعد البيانات',
+    'cv.toolsTech': 'الأدوات والتقنيات',
+    'cv.certificates': 'الشهادات المعتمدة',
+    'cv.languages': 'اللغات',
+    'cv.downloadCV': 'تحميل السيرة الذاتية كاملة',
+    'cv.arabic': 'العربية',
+    'cv.arabicLevel': 'اللغة الأم',
+    'cv.english': 'الإنجليزية',
+    'cv.englishLevel': 'مستوى C1',
+    'cv.german': 'الألمانية',
+    'cv.germanLevel': 'مستوى B1',
+
+    // Skills
+    'skills.title': 'المهارات التقنية',
+    'skills.subtitle': 'التقنيات والأدوات التي أعمل بها',
+    'skills.frontend': 'تطوير الويب والبرمجة',
+    'skills.learning': 'الذكاء الاصطناعي وتعلم الآلة',
+    'skills.future': 'الذكاء الاصطناعي التوليدي و LLMs',
+
+    // Projects
+    'projects.title': 'مشاريعي',
+    'projects.subtitle': 'عرض لأعمالي',
+    'projects.all': 'الكل',
+    'projects.search': 'ابحث عن مشاريع...',
+    'projects.github': 'GitHub',
+    'projects.liveDemo': 'عرض مباشر',
+    'projects.linkedin': 'LinkedIn',
+    'projects.noResults': 'لم يتم العثور على مشاريع مطابقة لبحثك.',
+
+    // Achievements
+    'achievements.title': 'الإنجازات والشهادات',
+    'achievements.subtitle': 'التقدير والمؤهلات',
+    'achievements.tab.achievements': 'الإنجازات',
+    'achievements.tab.certifications': 'الشهادات',
+    'achievements.verify': 'تحقق من الشهادة',
+    'achievements.credentialId': 'رقم الاعتماد',
+
+    // Contact
+    'contact.title': 'تواصل معي',
+    'contact.subtitle': 'دعنا نعمل معاً',
+    'contact.name': 'اسمك',
+    'contact.email': 'بريدك الإلكتروني',
+    'contact.subject': 'الموضوع',
+    'contact.message': 'رسالتك',
+    'contact.send': 'إرسال الرسالة',
+    'contact.sending': 'جاري الإرسال...',
+    'contact.success': 'تم إرسال الرسالة بنجاح!',
+    'contact.error': 'فشل إرسال الرسالة. حاول مرة أخرى.',
+    'contact.phone': 'الهاتف',
+    'contact.whatsapp': 'واتساب',
+    'contact.location': 'الموقع',
+    'contact.locationValue': 'دمياط، مصر',
+    'contact.social': 'تابعني',
+
+    // Footer
+    'footer.rights': 'جميع الحقوق محفوظة.',
+    'footer.madeWith': 'صُنع بـ',
+    'footer.by': 'بواسطة مصطفى إكرامي',
+    'footer.quickLinks': 'روابط سريعة',
+
+    // 404
+    'notfound.title': 'الصفحة غير موجودة',
+    'notfound.description': 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
+    'notfound.goHome': 'العودة للرئيسية',
+
+    // Loader
+    'loader.text': 'LOADING PORTFOLIO',
+
+    // Admin
+    'admin.login': 'تسجيل دخول المدير',
+    'admin.username': 'اسم المستخدم',
+    'admin.password': 'كلمة المرور',
+    'admin.loginBtn': 'تسجيل الدخول',
+    'admin.logout': 'تسجيل الخروج',
+    'admin.dashboard': 'لوحة التحكم',
+    'admin.manageProfile': 'الملف الشخصي',
+    'admin.manageHero': 'القسم الرئيسي',
+    'admin.manageAbout': 'قسم نبذة عني',
+    'admin.manageCV': 'السيرة الذاتية',
+    'admin.manageSkills': 'المهارات',
+    'admin.manageProjects': 'المشاريع',
+    'admin.manageAchievements': 'الإنجازات',
+    'admin.manageContact': 'التواصل',
+    'admin.manageSEO': 'إعدادات SEO',
+    'admin.manageTheme': 'المظهر',
+    'admin.manageSections': 'الأقسام',
+    'admin.save': 'حفظ التغييرات',
+    'admin.saved': 'تم حفظ التغييرات!',
+    'admin.add': 'إضافة جديد',
+    'admin.edit': 'تعديل',
+    'admin.delete': 'حذف',
+    'admin.cancel': 'إلغاء',
+    'admin.confirm': 'هل أنت متأكد؟',
+    'admin.backToSite': 'العودة للموقع',
+    'admin.totalProjects': 'إجمالي المشاريع',
+    'admin.totalSkills': 'إجمالي المهارات',
+    'admin.totalCerts': 'إجمالي الشهادات',
+    'admin.totalSections': 'الأقسام النشطة',
+
+    // General
+    'general.language': 'English',
+    'general.theme.dark': 'الوضع الداكن',
+    'general.theme.light': 'الوضع الفاتح',
+  }
+};
+
+export default translations;

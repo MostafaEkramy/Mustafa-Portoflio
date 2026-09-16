@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /portfolioData/{document} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /portfolioImages/{document} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /cv/{document} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /cvFiles/{document} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

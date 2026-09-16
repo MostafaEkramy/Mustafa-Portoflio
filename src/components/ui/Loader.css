@@ -1,0 +1,122 @@
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #070D0D 0%, #010504 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-loader, 9999);
+  overflow: hidden;
+}
+
+.loader-ambient-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 201, 167, 0.25) 0%, rgba(0, 169, 143, 0.05) 50%, transparent 70%);
+  filter: blur(30px);
+  animation: pulse-glow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  z-index: 1;
+}
+
+/* Circular Progress Container */
+.circular-loader-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circular-loader-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* Start progress from top (12 o'clock) */
+}
+
+.loader-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+}
+
+.loader-progress {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.05s linear;
+}
+
+/* Center Content inside Circle */
+.loader-inner-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.loader-initials-text {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.loader-percent-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary, #A8B4D0);
+  letter-spacing: 1px;
+}
+
+/* Name & Subtitle */
+.loader-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.loader-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #F0F4FF;
+  letter-spacing: 5px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.loader-subtitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-tertiary, #6B7A99);
+  letter-spacing: 3px;
+  margin: 0;
+  text-transform: uppercase;
+  animation: loader-pulse-opacity 1.5s ease-in-out infinite;
+}
+
+@keyframes loader-pulse-opacity {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}

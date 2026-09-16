@@ -1,0 +1,30 @@
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.language-switch:hover {
+  border-color: var(--accent);
+  color: var(--blue-400);
+  background: rgba(0, 201, 167, 0.1);
+}
+
+.lang-icon {
+  font-size: 1.1rem;
+}
+
+.lang-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}

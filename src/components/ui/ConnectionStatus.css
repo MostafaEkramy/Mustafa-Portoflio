@@ -1,0 +1,55 @@
+.connection-status {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 201, 167, 0.15);
+  animation: slideUpStatus 0.3s ease-out;
+  pointer-events: none;
+}
+
+.connection-status.offline {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #F87171;
+}
+
+.connection-status.online {
+  background: rgba(0, 201, 167, 0.18);
+  border: 1px solid rgba(0, 201, 167, 0.4);
+  color: #00C9A7;
+}
+
+.status-indicator-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+@keyframes slideUpStatus {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 600px) {
+  .connection-status {
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    bottom: 16px;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+  }
+}

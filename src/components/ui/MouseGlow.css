@@ -1,0 +1,21 @@
+.mouse-glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 201, 167, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  transition: left 0.1s linear, top 0.1s linear;
+}
+
+[data-theme="light"] .mouse-glow {
+  background: radial-gradient(circle, rgba(0, 201, 167, 0.07) 0%, transparent 70%);
+}
+
+@media (max-width: 768px) {
+  .mouse-glow {
+    display: none;
+  }
+}

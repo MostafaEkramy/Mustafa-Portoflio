@@ -1,0 +1,130 @@
+.scroll-to-top {
+  position: fixed;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(2, 6, 5, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 201, 167, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 201, 167, 0.15);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: visible;
+}
+
+.scroll-to-top:hover {
+  border-color: rgba(0, 201, 167, 0.6);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 201, 167, 0.35);
+}
+
+/* SVG Progress Ring */
+.scroll-progress-ring {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 52px;
+  height: 52px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scroll-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 2.5;
+}
+
+.scroll-ring-fill {
+  fill: none;
+  stroke: #00C9A7;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s ease-out;
+}
+
+/* Center Icon Wrap */
+.scroll-icon-wrap {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 201, 167, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.scroll-to-top:hover .scroll-icon-wrap {
+  background: linear-gradient(135deg, #00C9A7, #00A98F);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 201, 167, 0.4);
+}
+
+.scroll-arrow-icon {
+  font-size: 1.15rem;
+  color: #00C9A7;
+  transition: all 0.3s ease;
+}
+
+.scroll-to-top:hover .scroll-arrow-icon {
+  color: #010504;
+  transform: translateY(-1px);
+}
+
+/* Ambient Glow Aura */
+.scroll-glow-aura {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 201, 167, 0.25) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scroll-to-top:hover .scroll-glow-aura {
+  opacity: 1;
+}
+
+[dir="rtl"] .scroll-to-top {
+  right: auto;
+  left: 2.2rem;
+}
+
+@media (max-width: 768px) {
+  .scroll-to-top {
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 46px;
+    height: 46px;
+  }
+
+  .scroll-progress-ring {
+    width: 46px;
+    height: 46px;
+  }
+
+  .scroll-icon-wrap {
+    width: 32px;
+    height: 32px;
+  }
+
+  .scroll-arrow-icon {
+    font-size: 1rem;
+  }
+
+  [dir="rtl"] .scroll-to-top {
+    left: 1.5rem;
+  }
+}

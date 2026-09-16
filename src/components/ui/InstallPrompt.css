@@ -1,0 +1,58 @@
+.install-pwa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(0, 201, 167, 0.12);
+  border: 1px solid rgba(0, 201, 167, 0.3);
+  color: var(--teal-accent);
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(8px);
+}
+
+.install-pwa-btn:hover {
+  background: linear-gradient(135deg, #00C9A7, #00A98F);
+  color: #000000;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(0, 201, 167, 0.3);
+  transform: translateY(-1px);
+}
+
+.install-icon {
+  font-size: 1rem;
+}
+
+.nav-install-btn {
+  margin-right: 4px;
+}
+
+/* Footer Install Button Styling */
+.footer-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 201, 167, 0.04);
+  border: 1px solid rgba(0, 201, 167, 0.12);
+  transition: all var(--transition-base);
+}
+
+.footer-install-btn:hover {
+  color: var(--accent);
+  border-color: rgba(0, 201, 167, 0.25);
+  background: rgba(0, 201, 167, 0.08);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+[dir="rtl"] .nav-install-btn {
+  margin-right: 0;
+  margin-left: 4px;
+}

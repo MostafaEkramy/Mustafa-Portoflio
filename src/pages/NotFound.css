@@ -1,0 +1,30 @@
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2xl);
+}
+
+.notfound-content {
+  max-width: 500px;
+}
+
+.notfound-code {
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: var(--space-md);
+}
+
+.notfound-title {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-md);
+}
+
+.notfound-desc {
+  font-size: var(--fs-md);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-xl);
+}
