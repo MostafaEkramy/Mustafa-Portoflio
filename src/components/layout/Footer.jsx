@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { useData } from '../../context/DataContext';
 import { FaGithub, FaLinkedinIn, FaFacebookF, FaInstagram, FaHeart } from 'react-icons/fa';
-import { HiOutlineLockClosed } from 'react-icons/hi2';
 import InstallPrompt from '../ui/InstallPrompt';
 import './Footer.css';
 
@@ -95,10 +94,6 @@ export default function Footer() {
           </p>
           <div className="footer-bottom-actions">
             <InstallPrompt className="footer-install-btn" />
-            <Link to="/admin" className="footer-admin-link">
-              <HiOutlineLockClosed />
-              <span>{t('admin.login')}</span>
-            </Link>
           </div>
         </div>
       </div>

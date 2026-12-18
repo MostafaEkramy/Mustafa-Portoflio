@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useData } from '../context/DataContext';
+import { formatCertificateDate } from '../data/portfolioItems';
 import { getCurrentCV } from '../utils/cvManagement';
 import {
   HiOutlineArrowLeft,
@@ -371,7 +372,7 @@ export default function CVPage() {
                     <div key={cert.id} className="cv-entry-item">
                       <div className="cv-entry-header">
                         <h4 className="cv-entry-title">{localize(cert.title)}</h4>
-                        <span className="cv-badge">{cert.date}</span>
+                        <span className="cv-badge">{formatCertificateDate(cert.date)}</span>
                       </div>
                       <p className="cv-entry-org">{localize(cert.organization)}</p>
                       {cert.description && (

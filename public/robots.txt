@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/*
 
-Sitemap: https://mustafa-ekramy.vercel.app/sitemap.xml
+Sitemap: https://mustafa-portoflio.vercel.app/sitemap.xml

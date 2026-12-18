@@ -12,6 +12,7 @@ import {
   HiOutlineEye
 } from 'react-icons/hi2';
 import { FaLinkedinIn } from 'react-icons/fa';
+import { formatCertificateDate } from '../../data/portfolioItems';
 import './AchievementsSection.css';
 
 export default function AchievementsSection() {
@@ -136,7 +137,7 @@ export default function AchievementsSection() {
                     <div className="ach-icon-wrap">
                       <HiOutlineCheckBadge />
                     </div>
-                    <span className="ach-date">{item.date}</span>
+                    <span className="ach-date">{formatCertificateDate(item.date)}</span>
                   </div>
 
                   {item.image && (

@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useCallback, useEffect } from 'rea
 import { loadPortfolioData, savePortfolioData, backupToLocalStorage } from '../utils/firestoreData';
 import { onAuthChange } from '../utils/storage';
 import defaultData from '../data/defaultData';
+import { normalizePortfolioData } from '../data/portfolioItems';
 
 const DataContext = createContext();
 
@@ -13,12 +14,12 @@ function loadLocalData() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      return { ...defaultData, ...parsed };
+      return normalizePortfolioData({ ...defaultData, ...parsed });
     }
   } catch (e) {
     console.warn('Failed to load local data:', e);
   }
-  return defaultData;
+  return normalizePortfolioData(defaultData);
 }
 
 // Save to localStorage as backup
@@ -31,7 +32,7 @@ function saveLocalData(data) {
 }
 
 export function DataProvider({ children }) {
-  const [data, setData] = useState(defaultData);
+  const [data, setData] = useState(() => normalizePortfolioData(defaultData));
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
@@ -53,8 +54,9 @@ export function DataProvider({ children }) {
         const firestoreData = await loadPortfolioData();
         
         if (mounted && firestoreData) {
-          setData(firestoreData);
-          saveLocalData(firestoreData);
+          const normalized = normalizePortfolioData(firestoreData);
+          setData(normalized);
+          saveLocalData(normalized);
         }
       } catch (error) {
         console.error('Failed to load data from Firestore:', error);

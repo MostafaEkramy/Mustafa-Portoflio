@@ -13,6 +13,10 @@ function AnimatedCounter({ value, duration = 2000 }) {
 
   useEffect(() => {
     if (!inView) return;
+    if (value <= 0) {
+      setCount(0);
+      return;
+    }
     let start = 0;
     const step = Math.max(1, Math.floor(duration / value));
     const timer = setInterval(() => {
@@ -162,22 +166,32 @@ export default function AboutSection() {
 
         {/* Stats */}
         <div className="about-stats">
-          {data.stats.map((stat, i) => (
-            <motion.div
-              key={i}
-              className="stat-card glass-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-            >
-              <span className="stat-value gradient-text">
-                <AnimatedCounter value={stat.value} />+
-              </span>
-              <span className="stat-label">{localize(stat.label)}</span>
-            </motion.div>
-          ))}
+          {data.stats.map((stat, i) => {
+            const labelEn = stat?.label?.en;
+            const resolvedValue =
+              stat?.key === 'projects' || labelEn === 'Core Projects'
+                ? (data.projects?.length ?? 0)
+                : stat?.key === 'certifications' || labelEn === 'Certifications'
+                  ? (data.certifications?.length ?? 0)
+                  : stat.value;
+
+            return (
+              <motion.div
+                key={i}
+                className="stat-card glass-card"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                whileHover={{ scale: 1.05 }}
+              >
+                <span className="stat-value gradient-text">
+                  <AnimatedCounter value={resolvedValue} />+
+                </span>
+                <span className="stat-label">{localize(stat.label)}</span>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
