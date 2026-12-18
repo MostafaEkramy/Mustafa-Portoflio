@@ -107,7 +107,15 @@ export default function CVPage() {
               </p>
               <p className="cv-org-subtitle">
                 {localize(profile.faculty)} — {localize(profile.university)}
-                {profile.gpa && <span className="cv-gpa-badge">GPA: {profile.gpa}</span>}
+                {profile.gpa && (
+                  <span
+                    className="cv-gpa-badge"
+                    dir="ltr"
+                    style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                  >
+                    GPA: {profile.gpa}
+                  </span>
+                )}
               </p>
             </div>
 

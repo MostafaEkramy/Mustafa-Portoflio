@@ -116,6 +116,8 @@
   font-size: var(--fs-3xl);
   font-weight: 800;
   margin-bottom: var(--space-xs);
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .stat-label {

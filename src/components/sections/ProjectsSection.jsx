@@ -91,7 +91,7 @@ function ProjectCard({ project, onOpenGallery }) {
                 </div>
 
                 {/* Count Badge */}
-                <div className="project-img-badge">
+                <div className="project-img-badge" dir="ltr">
                   <HiOutlinePhoto />
                   <span>{currentImgIndex + 1} / {imageList.length}</span>
                 </div>
@@ -313,7 +313,7 @@ export default function ProjectsSection() {
               <div className="project-lightbox-footer">
                 <h4>{localize(lightboxData.project.title)}</h4>
                 {lightboxData.images.length > 1 && (
-                  <span className="project-lightbox-counter">
+                  <span className="project-lightbox-counter" dir="ltr">
                     {lightboxData.index + 1} of {lightboxData.images.length}
                   </span>
                 )}
