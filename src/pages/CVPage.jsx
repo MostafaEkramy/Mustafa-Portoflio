@@ -72,33 +72,21 @@ export default function CVPage() {
           </Link>
 
           <div className="cv-right-actions">
-            {cvMetadata?.atsUrl || cvMetadata?.url ? (
-              <a
-                href={cvMetadata?.atsUrl || cvMetadata?.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                download="Mustafa_Ekramy_ATS_CV.pdf"
-                className="btn btn-outline ats-cv-btn"
-                title="Download ATS CV PDF"
-              >
-                <HiOutlineDocumentText />
-                <span>ATS CV</span>
-              </a>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-outline ats-cv-btn"
-                disabled
-                title="No uploaded ATS CV is available yet"
-              >
-                <HiOutlineDocumentText />
-                <span>ATS CV</span>
-              </button>
-            )}
+            <a
+              href={cvMetadata?.url || cvMetadata?.atsUrl || '/cv.pdf'}
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Mustafa_Ekramy_CV.pdf"
+              className="btn btn-primary ats-cv-btn"
+              title="Download CV PDF"
+            >
+              <HiOutlineDocumentText />
+              <span>{language === 'ar' ? 'تحميل PDF' : 'Download PDF'}</span>
+            </a>
 
-            <button onClick={handlePrint} className="btn btn-primary cv-print-btn">
+            <button onClick={handlePrint} className="btn btn-outline cv-print-btn">
               <HiOutlinePrinter />
-              <span>{language === 'ar' ? 'طباعة / تحميل PDF' : 'Download PDF / Print'}</span>
+              <span>{language === 'ar' ? 'طباعة' : 'Print'}</span>
             </button>
           </div>
         </motion.div>
@@ -133,7 +121,7 @@ export default function CVPage() {
               {profile.phone && (
                 <div className="cv-contact-item">
                   <HiOutlinePhone className="cv-contact-icon" />
-                  <a href={`tel:${profile.phone}`}>{profile.phone}</a>
+                  <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
                 </div>
               )}
               <div className="cv-contact-item">
@@ -171,7 +159,7 @@ export default function CVPage() {
                   <span>{language === 'ar' ? 'الملخص المهني' : 'PROFESSIONAL SUMMARY'}</span>
                 </h3>
                 <p className="cv-summary-text">
-                  {t('hero.description')}
+                  {localize(data?.texts?.hero?.description) || t('hero.description')}
                 </p>
               </section>
 

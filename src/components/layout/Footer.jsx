@@ -39,7 +39,9 @@ export default function Footer() {
         <div className="footer-content">
           <div className="footer-brand">
             <span className="footer-logo gradient-text">Mustafa Ekramy</span>
-            <p className="footer-tagline">{t('hero.description').substring(0, 100)}...</p>
+            <p className="footer-tagline">
+              {t('hero.description').slice(0, 115).replace(/\s+\S*$/, '')}...
+            </p>
           </div>
 
           <div className="footer-links-section">

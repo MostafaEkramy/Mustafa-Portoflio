@@ -72,6 +72,14 @@
   margin-top: var(--space-md);
 }
 
+.form-error {
+  text-align: center;
+  color: #f87171;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  margin-top: var(--space-md);
+}
+
 /* Contact Info */
 .contact-info {
   display: flex;

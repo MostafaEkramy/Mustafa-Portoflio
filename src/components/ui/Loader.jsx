@@ -1,38 +1,41 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
+import { useData } from '../../context/DataContext';
 import './Loader.css';
 
 export default function Loader() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const { t } = useLanguage();
-  const hideTimerRef = useRef(null);
+  const { loading: dataLoading } = useData();
 
   const name = 'MUSTAFA EKRAMY';
 
   useEffect(() => {
-    const duration = 2000; // 2 seconds total loading
-    const intervalTime = 20;
-    const steps = duration / intervalTime;
-    let currentStep = 0;
+    // Cap total loader visibility well under 1 second
+    const maxTimer = setTimeout(() => {
+      setProgress(100);
+      setLoading(false);
+    }, 850);
 
-    const timer = setInterval(() => {
-      currentStep += 1;
-      const nextProgress = Math.min(100, Math.round((currentStep / steps) * 100));
-      setProgress(nextProgress);
-
-      if (currentStep >= steps) {
-        clearInterval(timer);
-        hideTimerRef.current = setTimeout(() => setLoading(false), 300);
-      }
-    }, intervalTime);
+    const progressTimer = setInterval(() => {
+      setProgress((prev) => Math.min(95, prev + 15));
+    }, 60);
 
     return () => {
-      clearInterval(timer);
-      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      clearTimeout(maxTimer);
+      clearInterval(progressTimer);
     };
   }, []);
+
+  useEffect(() => {
+    if (!dataLoading) {
+      setProgress(100);
+      const quickHide = setTimeout(() => setLoading(false), 120);
+      return () => clearTimeout(quickHide);
+    }
+  }, [dataLoading]);
 
   const radius = 75;
   const strokeWidth = 5;
@@ -45,7 +48,7 @@ export default function Loader() {
         <motion.div
           className="loader-overlay"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.6, ease: 'easeInOut' } }}
+          exit={{ opacity: 0, transition: { duration: 0.2, ease: 'easeOut' } }}
         >
           <div className="loader-ambient-glow" />
 

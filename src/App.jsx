@@ -85,6 +85,36 @@ function PageTransition({ children }) {
   );
 }
 
+const SITE_ORIGIN = 'https://mustafa-portoflio.vercel.app';
+
+const PAGE_SEO = {
+  '/': {
+    title: 'Mustafa Ekramy — Computer & Communications Engineering | Portfolio',
+    description:
+      'Portfolio of Mustafa Ekramy Mohamed Abdel-Latif — Computer & Communications Engineering Student specializing in Frontend Development, Python & Machine Learning.',
+  },
+  '/cv': {
+    title: 'CV & Resume — Mustafa Ekramy',
+    description:
+      'Curriculum Vitae of Mustafa Ekramy — Education, technical skills, projects, achievements, and certifications.',
+  },
+  '/projects': {
+    title: 'Projects — Mustafa Ekramy',
+    description:
+      'Explore web development, React, Firebase, and embedded Arduino projects built by Mustafa Ekramy.',
+  },
+  '/achievements': {
+    title: 'Achievements & Certifications — Mustafa Ekramy',
+    description:
+      'Competitions, awards, and verified training certifications earned by Mustafa Ekramy.',
+  },
+  '/contact': {
+    title: 'Contact — Mustafa Ekramy',
+    description:
+      'Get in touch with Mustafa Ekramy via the contact form, email, WhatsApp, or social links.',
+  },
+};
+
 function updateMeta(selector, attribute, value) {
   const tag = document.head.querySelector(selector);
   if (tag && value) tag.setAttribute(attribute, value);
@@ -92,17 +122,27 @@ function updateMeta(selector, attribute, value) {
 
 function SeoMeta() {
   const { data } = useData();
+  const location = useLocation();
 
   useEffect(() => {
-    const seo = { ...DEFAULT_SEO, ...(data.seo || {}) };
-    document.title = seo.title;
-    updateMeta('meta[name="description"]', 'content', seo.description);
-    updateMeta('meta[name="keywords"]', 'content', seo.keywords);
-    updateMeta('meta[property="og:title"]', 'content', seo.ogTitle || seo.title);
-    updateMeta('meta[property="og:description"]', 'content', seo.ogDescription || seo.description);
-    updateMeta('meta[name="twitter:title"]', 'content', seo.ogTitle || seo.title);
-    updateMeta('meta[name="twitter:description"]', 'content', seo.ogDescription || seo.description);
-  }, [data.seo]);
+    const pathname = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+    const pageMeta = PAGE_SEO[pathname];
+    const baseSeo = { ...DEFAULT_SEO, ...(data.seo || {}) };
+    const title = pageMeta?.title || baseSeo.title;
+    const description = pageMeta?.description || baseSeo.description;
+    const canonicalUrl = `${SITE_ORIGIN}${pathname === '/' ? '/' : pathname}`;
+
+    document.title = title;
+    updateMeta('link[rel="canonical"]', 'href', canonicalUrl);
+    updateMeta('meta[name="description"]', 'content', description);
+    updateMeta('meta[name="keywords"]', 'content', baseSeo.keywords);
+    updateMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    updateMeta('meta[property="og:title"]', 'content', title);
+    updateMeta('meta[property="og:description"]', 'content', description);
+    updateMeta('meta[name="twitter:url"]', 'content', canonicalUrl);
+    updateMeta('meta[name="twitter:title"]', 'content', title);
+    updateMeta('meta[name="twitter:description"]', 'content', description);
+  }, [data.seo, location.pathname]);
 
   return null;
 }

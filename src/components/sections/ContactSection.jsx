@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { db } from '../../firebase';
 import { useLanguage } from '../../context/LanguageContext';
 import { useData } from '../../context/DataContext';
 import SectionHeader from '../ui/SectionHeader';
@@ -8,12 +10,13 @@ import { HiOutlineEnvelope, HiOutlineMapPin, HiOutlinePaperAirplane } from 'reac
 import './ContactSection.css';
 
 export default function ContactSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { data } = useData();
   const profile = data.profile;
 
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const statusTimerRef = useRef(null);
 
   useEffect(() => {
@@ -26,9 +29,13 @@ export default function ContactSection() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status === 'sending') return;
+
     setStatus('sending');
+    setErrorMessage('');
+
     const body = [
       `Name: ${form.name}`,
       `Email: ${form.email}`,
@@ -36,11 +43,32 @@ export default function ContactSection() {
       form.message,
     ].join('\n');
     const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-    setStatus('success');
-    setForm({ name: '', email: '', subject: '', message: '' });
-    if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
-    statusTimerRef.current = setTimeout(() => setStatus(''), 3000);
+
+    try {
+      if (!db) {
+        throw new Error('Firestore is unavailable');
+      }
+      await addDoc(collection(db, 'contactMessages'), {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+        createdAt: serverTimestamp(),
+      });
+      setStatus('success');
+      setForm({ name: '', email: '', subject: '', message: '' });
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+      statusTimerRef.current = setTimeout(() => setStatus(''), 5000);
+    } catch (err) {
+      console.error('Failed to submit contact form to Firestore:', err);
+      setStatus('error');
+      setErrorMessage(
+        language === 'ar'
+          ? 'تعذر الإرسال عبر الخادم. تم فتح تطبيق البريد كبديل مع الاحتفاظ برسالتك.'
+          : 'Could not send via server. Opening your email client as a fallback — your message has been preserved.'
+      );
+      window.location.href = mailto;
+    }
   };
 
   const contactCards = [
@@ -151,10 +179,22 @@ export default function ContactSection() {
             {status === 'success' && (
               <motion.p
                 className="form-success"
+                role="status"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
                 ✓ {t('contact.success')}
+              </motion.p>
+            )}
+
+            {status === 'error' && (
+              <motion.p
+                className="form-error"
+                role="alert"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                {errorMessage || t('contact.error')}
               </motion.p>
             )}
           </motion.form>

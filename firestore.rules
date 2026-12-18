@@ -26,6 +26,11 @@ service cloud.firestore {
       allow write: if signedIn();
     }
 
+    match /contactMessages/{document} {
+      allow create: if true;
+      allow read, update, delete: if signedIn();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

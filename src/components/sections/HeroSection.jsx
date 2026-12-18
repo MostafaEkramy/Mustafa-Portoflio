@@ -46,7 +46,7 @@ export default function HeroSection() {
         >
           {/* Text Content */}
           <motion.div className="hero-text" variants={itemVariants}>
-            <motion.div className="code-tag-badge" variants={itemVariants} style={{ marginBottom: '12px' }}>
+            <motion.div className="code-tag-badge" dir="ltr" variants={itemVariants} style={{ marginBottom: '12px' }}>
               <span style={{ color: 'var(--blue-400)', fontWeight: 700 }}>&lt;/&gt;</span>
               <span>const developer = &quot;Frontend &amp; Engineering&quot;;</span>
             </motion.div>
@@ -68,23 +68,16 @@ export default function HeroSection() {
             </motion.p>
 
             <motion.div className="hero-buttons" variants={itemVariants}>
-              {cvMeta?.url || cvMeta?.atsUrl ? (
-                <a
-                  href={cvMeta?.url || cvMeta?.atsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download="Mustafa_Ekramy_CV.pdf"
-                  className="btn btn-primary"
-                >
-                  <HiOutlineDocumentArrowDown />
-                  {localize(texts.downloadCV) || t('hero.downloadCV')}
-                </a>
-              ) : (
-                <Link to="/cv" className="btn btn-primary">
-                  <HiOutlineDocumentArrowDown />
-                  {localize(texts.downloadCV) || t('hero.downloadCV')}
-                </Link>
-              )}
+              <a
+                href={cvMeta?.url || cvMeta?.atsUrl || '/cv.pdf'}
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Mustafa_Ekramy_CV.pdf"
+                className="btn btn-primary"
+              >
+                <HiOutlineDocumentArrowDown />
+                {localize(texts.downloadCV) || t('hero.downloadCV')}
+              </a>
               <Link to="/projects" className="btn btn-outline">
                 <HiOutlineEye />
                 {localize(texts.viewProjects) || t('hero.viewProjects')}

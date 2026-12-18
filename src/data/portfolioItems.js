@@ -1,75 +1,104 @@
 export const REAL_EMAIL = 'mostafaekramymohamed@gmail.com';
 export const PLACEHOLDER_EMAIL = 'mustafa.ekramy@email.com';
+export const REAL_PHONE = '+20 106 217 2618';
 
 const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const MONTH_NAME_MAP = {
-  jan: 'Jan',
-  january: 'Jan',
-  feb: 'Feb',
-  february: 'Feb',
-  mar: 'Mar',
-  march: 'Mar',
-  apr: 'Apr',
-  april: 'Apr',
-  may: 'May',
-  jun: 'Jun',
-  june: 'Jun',
-  jul: 'Jul',
-  july: 'Jul',
-  aug: 'Aug',
-  august: 'Aug',
-  sep: 'Sep',
-  sept: 'Sep',
-  september: 'Sep',
-  oct: 'Oct',
-  october: 'Oct',
-  nov: 'Nov',
-  november: 'Nov',
-  dec: 'Dec',
-  december: 'Dec',
+const MONTH_NUM_MAP = {
+  jan: '01',
+  january: '01',
+  feb: '02',
+  february: '02',
+  mar: '03',
+  march: '03',
+  apr: '04',
+  april: '04',
+  may: '05',
+  jun: '06',
+  june: '06',
+  jul: '07',
+  july: '07',
+  aug: '08',
+  august: '08',
+  sep: '09',
+  sept: '09',
+  september: '09',
+  oct: '10',
+  october: '10',
+  nov: '11',
+  november: '11',
+  dec: '12',
+  december: '12',
 };
 
 /**
- * Formats certificate dates into a consistent "MMM YYYY" format (e.g. "Oct 2026").
+ * Converts various date inputs into a canonical ISO date string (YYYY-MM-DD).
  */
-export function formatCertificateDate(dateStr) {
+export function toIsoDateString(dateStr) {
   if (!dateStr) return '';
   const trimmed = String(dateStr).trim();
 
-  // Year-only, e.g. "2024" -> "Jan 2024"
-  if (/^\d{4}$/.test(trimmed)) {
-    return `Jan ${trimmed}`;
+  // Already YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return trimmed;
   }
 
-  // "Month YYYY" or "Mon YYYY", e.g. "July 2022", "August 2026", "Oct 2026"
-  const monthYearMatch = trimmed.match(/^([A-Za-z]+)\s+(\d{4})$/);
-  if (monthYearMatch) {
-    const abbr = MONTH_NAME_MAP[monthYearMatch[1].toLowerCase()];
-    if (abbr) {
-      return `${abbr} ${monthYearMatch[2]}`;
+  // YYYY-M-D or YYYY-MM
+  const isoPartial = trimmed.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
+  if (isoPartial) {
+    const mm = isoPartial[2].padStart(2, '0');
+    const dd = (isoPartial[3] || '1').padStart(2, '0');
+    return `${isoPartial[1]}-${mm}-${dd}`;
+  }
+
+  // Year-only "2024" -> "2024-01-01"
+  if (/^\d{4}$/.test(trimmed)) {
+    return `${trimmed}-01-01`;
+  }
+
+  // "9 Aug 2026" or "09 August 2026"
+  const dayMonthYear = trimmed.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (dayMonthYear) {
+    const mm = MONTH_NUM_MAP[dayMonthYear[2].toLowerCase()];
+    if (mm) {
+      return `${dayMonthYear[3]}-${mm}-${dayMonthYear[1].padStart(2, '0')}`;
     }
   }
 
-  // "YYYY-MM" or "YYYY-MM-DD"
-  const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?$/);
-  if (isoMatch) {
-    const monthIdx = parseInt(isoMatch[2], 10) - 1;
-    if (monthIdx >= 0 && monthIdx < 12) {
-      return `${MONTH_ABBR[monthIdx]} ${isoMatch[1]}`;
+  // "July 2022" or "Jul 2022"
+  const monthYear = trimmed.match(/^([A-Za-z]+)\s+(\d{4})$/);
+  if (monthYear) {
+    const mm = MONTH_NUM_MAP[monthYear[1].toLowerCase()];
+    if (mm) {
+      return `${monthYear[2]}-${mm}-01`;
     }
   }
 
   // "MM/YYYY"
-  const slashMatch = trimmed.match(/^(\d{1,2})\/(\d{4})$/);
-  if (slashMatch) {
-    const monthIdx = parseInt(slashMatch[1], 10) - 1;
-    if (monthIdx >= 0 && monthIdx < 12) {
-      return `${MONTH_ABBR[monthIdx]} ${slashMatch[2]}`;
-    }
+  const slashMonthYear = trimmed.match(/^(\d{1,2})\/(\d{4})$/);
+  if (slashMonthYear) {
+    return `${slashMonthYear[2]}-${slashMonthYear[1].padStart(2, '0')}-01`;
   }
 
   return trimmed;
+}
+
+/**
+ * Formats certificate dates into "D MMM YYYY" format (e.g. "9 Aug 2026").
+ */
+export function formatCertificateDate(dateStr) {
+  if (!dateStr) return '';
+  const iso = toIsoDateString(dateStr);
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (match) {
+    const year = match[1];
+    const monthIdx = parseInt(match[2], 10) - 1;
+    const day = parseInt(match[3], 10);
+    if (monthIdx >= 0 && monthIdx < 12 && day >= 1 && day <= 31) {
+      return `${day} ${MONTH_ABBR[monthIdx]} ${year}`;
+    }
+  }
+  return String(dateStr).trim();
 }
 
 export const projectsData = [
@@ -153,7 +182,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'Fundamentals of Digital Marketing', ar: 'أساسيات التسويق الرقمي' },
     organization: { en: 'Google', ar: 'Google' },
-    date: 'Jul 2022',
+    date: '2022-07-01',
     description: {
       en: 'Accredited certificate covering key concepts of digital marketing, analytics, SEO, and online business strategy.',
       ar: 'شهادة معتمدة في أساسيات التسويق الرقمي والتحليلات و SEO واستراتيجيات الأعمال الرقمية.',
@@ -169,7 +198,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'Robotics — 36-Hour Intensive Training', ar: 'تدريب مكثف في الروبوتات (36 ساعة)' },
     organization: { en: 'Tech Wave', ar: 'Tech Wave' },
-    date: 'Aug 2026',
+    date: '2026-08-09',
     description: {
       en: '36-hour intensive hands-on training in robotics engineering, microcontrollers, sensor integration, and automation.',
       ar: 'تدريب عملي مكثف لمدة 36 ساعة في هندسة الروبوتات، المتحكمات الدقيقة، تكامل الحساسات، والأتمتة.',
@@ -185,7 +214,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'React Development', ar: 'تطوير تطبيقات React' },
     organization: { en: 'MaharaTech', ar: 'مهارة تك (MaharaTech)' },
-    date: 'Jan 2024',
+    date: '2024-01-01',
     description: {
       en: 'Comprehensive training in modern React.js, component architecture, hooks, state management, and SPA development.',
       ar: 'تدريب شامل في تطوير الواجهات بـ React.js، بنية المكونات، الـ Hooks، وإدارة الحالة.',
@@ -201,7 +230,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'Python Programming', ar: 'البرمجة بلغة Python' },
     organization: { en: 'MaharaTech', ar: 'مهارة تك (MaharaTech)' },
-    date: 'Jan 2024',
+    date: '2024-01-01',
     description: {
       en: 'Core Python concepts, OOP, data structures, algorithms, and foundations for data science & machine learning.',
       ar: 'أساسيات لغة بايثون، البرمجة كائنية التوجه OOP، هياكل البيانات، وأساسيات علوم البيانات والذكاء الاصطناعي.',
@@ -217,7 +246,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'C++ Programming', ar: 'البرمجة بلغة C++' },
     organization: { en: 'MaharaTech', ar: 'مهارة تك (MaharaTech)' },
-    date: 'Jan 2023',
+    date: '2023-01-01',
     description: {
       en: 'Mastery in C++, memory management, OOP principles, algorithms, and computational problem solving.',
       ar: 'إتقان لغة C++، إدارة الذاكرة، مبادئ OOP، الخوارزميات، وحل المشكلات البرمجية.',
@@ -233,7 +262,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'Cybersecurity', ar: 'الأمن السيبراني' },
     organization: { en: 'The British University in Egypt', ar: 'الجامعة البريطانية في مصر' },
-    date: 'Jan 2023',
+    date: '2023-01-01',
     description: {
       en: 'Fundamentals of network security, threat mitigation, encryption protocols, and cyber safety practices.',
       ar: 'أساسيات أمن الشبكات، مواجهة التهديدات، بروتوكولات التشفير، وممارسات الأمان السيبراني.',
@@ -249,7 +278,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'First Aid & CPR', ar: 'الإسعافات الأولية والإنعاش القلبي الرئوي' },
     organization: { en: 'American Board', ar: 'البورد الأمريكي (American Board)' },
-    date: 'Jan 2023',
+    date: '2023-01-01',
     description: {
       en: 'Certified training in emergency response, CPR techniques, and essential first aid procedures.',
       ar: 'شهادة تدريب معتمدة في الاستجابة للطوارئ وتقنيات CPR وإجراءات الإسعافات الأولية الأساسية.',
@@ -265,7 +294,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'Leadership Diplomas', ar: 'دبلومات القيادة وإدارة الفرق' },
     organization: { en: 'Entlaka', ar: 'انطلاقة (Entlaka)' },
-    date: 'Jan 2023',
+    date: '2023-01-01',
     description: {
       en: 'Executive leadership skills, strategic decision making, public speaking, and team empowerment.',
       ar: 'مهارات القيادة التنفيذية، اتخاذ القرارات الاستراتيجية، الخطابة العامة، وتمكين فرق العمل.',
@@ -281,7 +310,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'Project Management', ar: 'إدارة المشاريع' },
     organization: { en: 'PMI', ar: 'معهد إدارة المشاريع (PMI)' },
-    date: 'Jan 2024',
+    date: '2024-01-01',
     description: {
       en: 'Project lifecycle, agile methodologies, risk assessment, milestone planning, and resource management.',
       ar: 'دورة حياة المشروع، منهجيات Agile، تقييم المخاطر، وتخطيط الموارد والجداول الزمنية.',
@@ -297,7 +326,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'Social Media Marketing — 30 Hours', ar: 'التسويق عبر وسائل التواصل الاجتماعي (30 ساعة)' },
     organization: { en: 'ITI', ar: 'معهد تكنولوجيا المعلومات (ITI)' },
-    date: 'Jan 2023',
+    date: '2023-01-01',
     description: {
       en: '30-hour intensive program in digital branding, content strategy, campaign optimization, and audience engagement.',
       ar: 'برنامج مكثف لمدة 30 ساعة في بناء الهوية الرقمية، استراتيجيات المحتوى، وتحسين الحملات الإعلانية.',
@@ -313,7 +342,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'CanSat Training', ar: 'تدريب الأقمار الصناعية المصغرة CanSat' },
     organization: { en: 'NARSS', ar: 'الهيئة القومية للاستشعار من البعد وعلوم الفضاء (NARSS)' },
-    date: 'Jan 2024',
+    date: '2024-01-01',
     description: {
       en: 'Specialized satellite training covering space science fundamentals, telemetry, sensor payload design, and data transmission.',
       ar: 'تدريب متخصص في علوم الفضاء والأقمار الصناعية المصغرة، نقل البيانات عن بُعد، وتصميم الحمولات الحساسة.',
@@ -329,7 +358,7 @@ export const certificationsData = [
     type: 'certification',
     title: { en: 'English for IT & Network Security', ar: 'اللغة الإنجليزية لتقنية المعلومات وأمن الشبكات' },
     organization: { en: 'Specialized Training', ar: 'تدريب متخصص' },
-    date: 'Jan 2024',
+    date: '2024-01-01',
     description: {
       en: 'Technical English proficiency focused on computing terms, network architectures, documentation, and technical reporting.',
       ar: 'إتقان المصطلحات الإنجليزية التقنية المتخصصة في الحوسبة وأمن الشبكات والتوثيق التقني.',
@@ -353,12 +382,16 @@ export function normalizePortfolioData(portfolioData) {
   const certifications = (Array.isArray(portfolioData.certifications) ? portfolioData.certifications : certificationsData)
     .map((cert) => ({
       ...cert,
-      date: formatCertificateDate(cert.date),
+      date: toIsoDateString(cert.date),
     }));
+
+  const rawPhone = portfolioData.profile?.phone;
+  const normalizedPhone = !rawPhone || rawPhone === '01062172618' ? REAL_PHONE : rawPhone;
 
   const profile = portfolioData.profile
     ? {
         ...portfolioData.profile,
+        phone: normalizedPhone,
         email:
           !portfolioData.profile.email || portfolioData.profile.email === PLACEHOLDER_EMAIL
             ? REAL_EMAIL
@@ -367,16 +400,22 @@ export function normalizePortfolioData(portfolioData) {
     : portfolioData.profile;
 
   const stats = Array.isArray(portfolioData.stats)
-    ? portfolioData.stats.map((stat) => {
-        const labelEn = stat?.label?.en;
-        if (stat?.key === 'projects' || labelEn === 'Core Projects') {
-          return { ...stat, key: 'projects', value: projects.length };
-        }
-        if (stat?.key === 'certifications' || labelEn === 'Certifications') {
-          return { ...stat, key: 'certifications', value: certifications.length };
-        }
-        return stat;
-      })
+    ? portfolioData.stats
+        .filter((stat) => {
+          const labelEn = (stat?.label?.en || '').toLowerCase();
+          const labelAr = stat?.label?.ar || '';
+          return !labelEn.includes('experience') && !labelAr.includes('الخبرة');
+        })
+        .map((stat) => {
+          const labelEn = (stat?.label?.en || '').toLowerCase();
+          if (stat?.key === 'projects' || labelEn.includes('project')) {
+            return { ...stat, key: 'projects', value: projects.length };
+          }
+          if (stat?.key === 'certifications' || labelEn.includes('certif')) {
+            return { ...stat, key: 'certifications', value: certifications.length };
+          }
+          return stat;
+        })
     : portfolioData.stats;
 
   return {

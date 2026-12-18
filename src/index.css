@@ -872,7 +872,20 @@ input, textarea, select {
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  .code-tag-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
 }
 
 /* IDE / Terminal Window Box */

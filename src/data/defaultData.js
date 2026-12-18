@@ -1,4 +1,4 @@
-import { projectsData, certificationsData, REAL_EMAIL } from './portfolioItems';
+import { projectsData, certificationsData, REAL_EMAIL, REAL_PHONE } from './portfolioItems';
 
 const defaultData = {
   profile: {
@@ -12,7 +12,7 @@ const defaultData = {
     },
     image: '/profile.jpg',
     age: 20,
-    phone: '01062172618',
+    phone: REAL_PHONE,
     email: REAL_EMAIL,
     location: { en: 'Damietta, Egypt', ar: 'دمياط، مصر' },
     university: { en: 'Mansoura National University', ar: 'جامعة المنصورة الأهلية' },
@@ -55,10 +55,10 @@ const defaultData = {
       { name: 'Git & GitHub', level: 88, icon: 'git' },
     ],
     learning: [
-      { name: 'Machine Learning & Deep Learning', level: 80, icon: 'ml' },
-      { name: 'Data Preprocessing (NumPy / Pandas)', level: 85, icon: 'ml' },
-      { name: 'SQL Databases', level: 80, icon: 'responsive' },
-      { name: 'Supervised & Unsupervised Learning', level: 78, icon: 'ml' },
+      { name: 'Machine Learning (Studying)', level: 65, icon: 'ml' },
+      { name: 'Deep Learning (Studying)', level: 45, icon: 'dl' },
+      { name: 'Data Preprocessing (NumPy / pandas)', level: 75, icon: 'ml' },
+      { name: 'scikit-learn', level: 65, icon: 'ml' },
     ],
     future: [
       { name: 'Generative AI & LLMs', level: 40, icon: 'ai' },
@@ -67,8 +67,8 @@ const defaultData = {
     detailed: {
       programmingLanguages: ['C', 'C++', 'Python', 'JavaScript', 'TypeScript', 'Dart'],
       webDevelopment: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Next.js', 'Tailwind CSS', 'Bootstrap'],
-      aiAndMl: ['Machine Learning', 'Deep Learning', 'Data Preprocessing', 'Supervised Learning', 'Unsupervised Learning', 'Clustering', 'Model Evaluation'],
-      dataAndDatabases: ['Python', 'NumPy', 'Pandas', 'SQL'],
+      aiAndMl: ['scikit-learn', 'Machine Learning (Studying)', 'Deep Learning (Studying)', 'Data Preprocessing'],
+      dataAndDatabases: ['Python', 'NumPy', 'pandas'],
       toolsAndTech: ['Git', 'GitHub', 'VS Code', 'Firebase', 'Vercel', 'Kaggle'],
       softSkills: {
         en: ['Leadership', 'Teamwork', 'Problem Solving', 'Communication', 'Time Management', 'Adaptability', 'Creativity', 'Project Management'],
@@ -186,8 +186,8 @@ const defaultData = {
         ],
       },
       description: {
-        en: 'Computer and Communications Engineering student at Mansoura National University with a strong foundation in programming, web development, Machine Learning, Deep Learning, SQL, and Python. Experienced in building web applications using modern frontend technologies and Firebase, with hands-on practice in data analysis and machine learning workflows. Interested in Artificial Intelligence, Machine Learning Engineering, Generative AI, and LLMs, with a goal of developing production-ready AI solutions.',
-        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً قوياً في البرمجة وتطوير الويب وتعلم الآلة والتعلم العميق و SQL و Python. من ذوي الخبرة في بناء تطبيقات الويب باستخدام تقنيات الواجهات الأمامية الحديثة و Firebase، مع ممارسة عملية في تحليل البيانات ومسارات تعلم الآلة. مهتم بالذكاء الاصطناعي وهندسة تعلم الآلة والذكاء الاصطناعي التوليدي والنماذج اللغوية الكبيرة (LLMs)، بهدف تطوير حلول ذكاء اصطناعي جاهزة للإنتاج.',
+        en: 'Computer and Communications Engineering student at Mansoura National University with a solid foundation in frontend web development (React, HTML, CSS, JavaScript, Firebase) and working knowledge of Python, scikit-learn, pandas, and NumPy. Currently studying Machine Learning and Deep Learning, backed by hands-on web and embedded projects.',
+        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً عملياً في تطوير الواجهات الأمامية للويب (React و HTML و CSS و JavaScript و Firebase) ومعرفة عملية بـ Python و scikit-learn و pandas و NumPy. أدرس حالياً تعلم الآلة والتعلم العميق، مدعوماً بمشاريع تطبيقية في الويب والأنظمة المدمجة.',
       },
       quote: {
         en: 'Building intelligent solutions & robust web architectures',
@@ -196,8 +196,8 @@ const defaultData = {
     },
     about: {
       bio: {
-        en: 'Computer and Communications Engineering student at Mansoura National University with a strong foundation in programming, web development, Machine Learning, Deep Learning, SQL, and Python. Experienced in building web applications using modern frontend technologies and Firebase, with hands-on practice in data analysis and machine learning workflows. Interested in Artificial Intelligence, Machine Learning Engineering, Generative AI, and LLMs, with a goal of developing production-ready AI solutions.',
-        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً قوياً في البرمجة وتطوير الويب وتعلم الآلة والتعلم العميق و SQL و Python. من ذوي الخبرة في بناء تطبيقات الويب باستخدام تقنيات الواجهات الأمامية الحديثة و Firebase، مع ممارسة عملية في تحليل البيانات ومسارات تعلم الآلة. مهتم بالذكاء الاصطناعي وهندسة تعلم الآلة والذكاء الاصطناعي التوليدي والنماذج اللغوية الكبيرة (LLMs)، بهدف تطوير حلول ذكاء اصطناعي جاهزة للإنتاج.',
+        en: 'Computer and Communications Engineering student at Mansoura National University with a solid foundation in frontend web development (React, HTML, CSS, JavaScript, Firebase) and working knowledge of Python, scikit-learn, pandas, and NumPy. Currently studying Machine Learning and Deep Learning, backed by hands-on web and embedded projects.',
+        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً عملياً في تطوير الواجهات الأمامية للويب (React و HTML و CSS و JavaScript و Firebase) ومعرفة عملية بـ Python و scikit-learn و pandas و NumPy. أدرس حالياً تعلم الآلة والتعلم العميق، مدعوماً بمشاريع تطبيقية في الويب والأنظمة المدمجة.',
       },
       name: { en: 'Mustafa Ekramy Mohamed Abdel-Latif', ar: 'مصطفى إكرامي محمد عبد اللطيف' },
       university: { en: 'Mansoura National University', ar: 'جامعة المنصورة الأهلية' },

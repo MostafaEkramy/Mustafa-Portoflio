@@ -118,6 +118,8 @@
 
 .hero-text {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-greeting {
@@ -130,8 +132,14 @@
 .hero-name {
   font-size: var(--fs-hero);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.15;
   margin-bottom: var(--space-md);
+  padding-inline: 2px;
+  overflow-wrap: break-word;
+}
+
+[dir="rtl"] .hero-name {
+  line-height: 1.28;
 }
 
 .hero-role {
