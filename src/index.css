@@ -311,6 +311,8 @@ input, textarea, select {
 
 /* ---------- Gradient Text ---------- */
 .gradient-text {
+  display: inline-block;
+  padding-bottom: 0.14em;
   background: linear-gradient(135deg, #00C9A7, #00A98F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

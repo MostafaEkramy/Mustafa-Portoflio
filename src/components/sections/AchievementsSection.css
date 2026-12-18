@@ -54,6 +54,12 @@
   border: 1px solid rgba(0, 201, 167, 0.25);
   padding: 4px 14px;
   border-radius: var(--radius-full);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .ach-date {
+  text-align: right;
 }
 
 .ach-tabs {
@@ -272,6 +278,12 @@
   color: #010504;
   box-shadow: 0 4px 15px rgba(0, 201, 167, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .timeline-date-badge {
+  text-align: right;
 }
 
 /* Timeline Content */

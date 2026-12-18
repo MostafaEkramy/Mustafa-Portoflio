@@ -121,7 +121,13 @@ export default function CVPage() {
               {profile.phone && (
                 <div className="cv-contact-item">
                   <HiOutlinePhone className="cv-contact-icon" />
-                  <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
+                  <a
+                    href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+                    dir="ltr"
+                    style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                  >
+                    {profile.phone}
+                  </a>
                 </div>
               )}
               <div className="cv-contact-item">
@@ -176,7 +182,7 @@ export default function CVPage() {
                       <div key={item.id} className="cv-entry-item">
                         <div className="cv-entry-header">
                           <h4 className="cv-entry-title">{localize(item.title)}</h4>
-                          <span className="cv-badge">{localize(item.date)}</span>
+                          <span className="cv-badge" dir="ltr">{localize(item.date)}</span>
                         </div>
                         <p className="cv-entry-org">{localize(item.organization)}</p>
                         <p className="cv-entry-desc">{localize(item.description)}</p>
@@ -198,7 +204,7 @@ export default function CVPage() {
                       <div key={item.id} className="cv-entry-item">
                         <div className="cv-entry-header">
                           <h4 className="cv-entry-title">{localize(item.title)}</h4>
-                          <span className="cv-badge">{localize(item.date)}</span>
+                          <span className="cv-badge" dir="ltr">{localize(item.date)}</span>
                         </div>
                         <p className="cv-entry-org">{localize(item.organization)}</p>
                         <p className="cv-entry-desc">{localize(item.description)}</p>
@@ -340,7 +346,7 @@ export default function CVPage() {
                     <div key={ach.id} className="cv-entry-item">
                       <div className="cv-entry-header">
                         <h4 className="cv-entry-title">{localize(ach.title)}</h4>
-                        <span className="cv-badge">{ach.date}</span>
+                        <span className="cv-badge" dir="ltr">{ach.date}</span>
                       </div>
                       <p className="cv-entry-org">{localize(ach.organization)}</p>
                       <p className="cv-entry-desc">{localize(ach.description)}</p>
@@ -360,7 +366,7 @@ export default function CVPage() {
                     <div key={cert.id} className="cv-entry-item">
                       <div className="cv-entry-header">
                         <h4 className="cv-entry-title">{localize(cert.title)}</h4>
-                        <span className="cv-badge">{formatCertificateDate(cert.date)}</span>
+                        <span className="cv-badge" dir="ltr">{formatCertificateDate(cert.date)}</span>
                       </div>
                       <p className="cv-entry-org">{localize(cert.organization)}</p>
                       {cert.description && (

@@ -6,6 +6,8 @@
 .section-title {
   font-size: var(--fs-3xl);
   font-weight: 800;
+  line-height: 1.35;
+  padding-bottom: 0.1em;
   margin-bottom: var(--space-sm);
 }
 

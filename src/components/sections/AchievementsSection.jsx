@@ -91,7 +91,7 @@ export default function AchievementsSection() {
                     )}
 
                     <div className="timeline-content">
-                      <span className="timeline-date-badge">{item.date}</span>
+                      <span className="timeline-date-badge" dir="ltr">{item.date}</span>
                       <h4 className="ach-title">{localize(item.title)}</h4>
                       <p className="ach-org">{localize(item.organization)}</p>
                       <p className="ach-desc">{localize(item.description)}</p>
@@ -137,7 +137,7 @@ export default function AchievementsSection() {
                     <div className="ach-icon-wrap">
                       <HiOutlineCheckBadge />
                     </div>
-                    <span className="ach-date">{formatCertificateDate(item.date)}</span>
+                    <span className="ach-date" dir="ltr">{formatCertificateDate(item.date)}</span>
                   </div>
 
                   {item.image && (

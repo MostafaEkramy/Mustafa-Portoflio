@@ -77,6 +77,7 @@ export default function ContactSection() {
       label: t('contact.whatsapp'),
       value: profile.phone,
       href: profile.social.whatsapp,
+      isLtr: true,
     },
     {
       icon: <HiOutlineEnvelope />,
@@ -230,7 +231,13 @@ export default function ContactSection() {
                         <div className="contact-card-icon">{card.icon}</div>
                         <div>
                           <span className="contact-card-label">{card.label}</span>
-                          <span className="contact-card-value">{card.value}</span>
+                          <span
+                            className="contact-card-value"
+                            dir={card.isLtr ? 'ltr' : undefined}
+                            style={card.isLtr ? { direction: 'ltr', unicodeBidi: 'isolate' } : undefined}
+                          >
+                            {card.value}
+                          </span>
                         </div>
                       </CardWrapper>
                     </motion.div>
