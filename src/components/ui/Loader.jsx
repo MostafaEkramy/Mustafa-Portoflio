@@ -13,15 +13,15 @@ export default function Loader() {
   const name = 'MUSTAFA EKRAMY';
 
   useEffect(() => {
-    // Cap total loader visibility well under 1 second
+    // Hard maximum of 400ms total visibility (300ms timer + 100ms fade)
     const maxTimer = setTimeout(() => {
       setProgress(100);
       setLoading(false);
-    }, 850);
+    }, 300);
 
     const progressTimer = setInterval(() => {
-      setProgress((prev) => Math.min(95, prev + 15));
-    }, 60);
+      setProgress((prev) => Math.min(95, prev + 25));
+    }, 40);
 
     return () => {
       clearTimeout(maxTimer);
@@ -32,8 +32,7 @@ export default function Loader() {
   useEffect(() => {
     if (!dataLoading) {
       setProgress(100);
-      const quickHide = setTimeout(() => setLoading(false), 120);
-      return () => clearTimeout(quickHide);
+      setLoading(false);
     }
   }, [dataLoading]);
 
@@ -48,7 +47,7 @@ export default function Loader() {
         <motion.div
           className="loader-overlay"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.2, ease: 'easeOut' } }}
+          exit={{ opacity: 0, transition: { duration: 0.1, ease: 'easeOut' } }}
         >
           <div className="loader-ambient-glow" />
 

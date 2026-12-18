@@ -897,6 +897,9 @@ input, textarea, select {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 12px rgba(0, 201, 167, 0.06);
   font-family: var(--font-code);
   backdrop-filter: blur(15px);
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
 }
 
 .terminal-header {
@@ -906,6 +909,7 @@ input, textarea, select {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  direction: ltr;
 }
 
 .terminal-dots {
@@ -934,16 +938,30 @@ input, textarea, select {
   line-height: 1.8;
   color: #B8C0BE;
   overflow-x: auto;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
 }
 
 .terminal-body pre {
   margin: 0;
   white-space: pre;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
 }
 
 .terminal-body code {
   font-family: var(--font-code);
   font-size: 0.85rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+.terminal-body .token-string,
+.terminal-body .token-comment {
+  unicode-bidi: isolate;
 }
 
 #root {

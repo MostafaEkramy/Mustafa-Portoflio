@@ -75,7 +75,7 @@ export default function AboutSection() {
             transition={{ duration: 0.6 }}
           >
             <div className="bio-header">
-              <span className="code-tag-badge">&lt;bio&gt;</span>
+              <span className="code-tag-badge" dir="ltr">&lt;bio&gt;</span>
             </div>
             <p className="about-text">{getText('bio')}</p>
             <p className="about-text">{getText('bio2')}</p>
@@ -90,30 +90,31 @@ export default function AboutSection() {
           {/* Developer IDE Terminal */}
           <motion.div
             className="terminal-window"
+            dir="ltr"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="terminal-header">
+            <div className="terminal-header" dir="ltr">
               <div className="terminal-dots">
                 <span className="dot dot-red" />
                 <span className="dot dot-yellow" />
                 <span className="dot dot-green" />
               </div>
               <span className="terminal-title">{localize(tx.terminalFileName) || 'developer.config.js'}</span>
-              <span className="code-tag-badge" style={{ fontSize: '0.65rem', padding: '2px 8px' }}>
+              <span className="code-tag-badge" dir="ltr" style={{ fontSize: '0.65rem', padding: '2px 8px' }}>
                 {localize(tx.terminalTag) || 'JS / React'}
               </span>
             </div>
-            <div className="terminal-body">
+            <div className="terminal-body" dir="ltr">
               {tx.customCode && (typeof tx.customCode === 'string' ? tx.customCode.trim() : localize(tx.customCode)?.trim()) ? (
-                <pre style={{ margin: 0, width: '100%' }}>
-                  <code>{typeof tx.customCode === 'string' ? tx.customCode : localize(tx.customCode)}</code>
+                <pre dir="ltr" style={{ margin: 0, width: '100%' }}>
+                  <code dir="ltr">{typeof tx.customCode === 'string' ? tx.customCode : localize(tx.customCode)}</code>
                 </pre>
               ) : (
-                <pre>
-                  <code>
+                <pre dir="ltr">
+                  <code dir="ltr">
 <span className="token-comment">// {localize(tx.codeComment) || `${localize(tx.codeName) || localize(data?.profile?.name) || 'Mustafa Ekramy'} Profile`}</span>{'\n'}
 <span className="token-keyword">const</span> <span className="token-const">{localize(tx.codeConstName) || 'developer'}</span> = <span className="token-bracket">&#123;</span>{'\n'}
 {'    '}<span className="token-key">name</span>: <span className="token-string">&quot;{localize(tx.codeName) || localize(data?.profile?.name) || 'Mustafa Ekramy'}&quot;</span>,{'\n'}
@@ -172,20 +173,36 @@ export default function AboutSection() {
 
         {/* Stats */}
         <div className="about-stats">
-          {data.stats
-            .filter((stat) => {
+          {(() => {
+            const languagesCount = data.skills?.detailed?.languages?.length ?? 0;
+            const filtered = (data.stats || []).filter((stat) => {
               const labelEn = (stat?.label?.en || '').toLowerCase();
               const labelAr = stat?.label?.ar || '';
-              return !labelEn.includes('experience') && !labelAr.includes('الخبرة');
-            })
-            .map((stat, i) => {
+              return (
+                !labelEn.includes('experience') &&
+                !labelAr.includes('الخبرة') &&
+                !labelEn.includes('gpa') &&
+                !labelAr.includes('المعدل')
+              );
+            });
+            const hasLanguages = filtered.some(
+              (s) => s?.key === 'languages' || (s?.label?.en || '').toLowerCase().includes('language')
+            );
+            const statsToRender = hasLanguages
+              ? filtered
+              : [...filtered, { key: 'languages', value: languagesCount, label: { en: 'Languages', ar: 'لغات' } }];
+
+            return statsToRender.map((stat, i) => {
               const labelEn = (stat?.label?.en || '').toLowerCase();
+              const isLanguages = stat?.key === 'languages' || labelEn.includes('language');
               const resolvedValue =
                 stat?.key === 'projects' || labelEn.includes('project')
                   ? (data.projects?.length ?? 0)
                   : stat?.key === 'certifications' || labelEn.includes('certif')
                     ? (data.certifications?.length ?? 0)
-                    : stat.value;
+                    : isLanguages
+                      ? languagesCount
+                      : stat.value;
 
               return (
                 <motion.div
@@ -198,12 +215,13 @@ export default function AboutSection() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <span className="stat-value gradient-text">
-                    <AnimatedCounter value={resolvedValue} />+
+                    <AnimatedCounter value={resolvedValue} />{isLanguages ? '' : '+'}
                   </span>
                   <span className="stat-label">{localize(stat.label)}</span>
                 </motion.div>
               );
-            })}
+            });
+          })()}
         </div>
       </div>
     </section>

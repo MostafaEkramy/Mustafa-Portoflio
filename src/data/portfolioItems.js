@@ -32,9 +32,9 @@ const MONTH_NUM_MAP = {
 };
 
 /**
- * Converts various date inputs into a canonical ISO date string (YYYY-MM-DD).
+ * Parses a single date string into a canonical ISO date string (YYYY-MM-DD).
  */
-export function toIsoDateString(dateStr) {
+function parseSingleIsoDate(dateStr) {
   if (!dateStr) return '';
   const trimmed = String(dateStr).trim();
 
@@ -43,12 +43,20 @@ export function toIsoDateString(dateStr) {
     return trimmed;
   }
 
-  // YYYY-M-D or YYYY-MM
-  const isoPartial = trimmed.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
-  if (isoPartial) {
-    const mm = isoPartial[2].padStart(2, '0');
-    const dd = (isoPartial[3] || '1').padStart(2, '0');
-    return `${isoPartial[1]}-${mm}-${dd}`;
+  // YYYY/MM/DD or YYYY-M-D or YYYY-MM
+  const isoLike = trimmed.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?$/);
+  if (isoLike) {
+    const mm = isoLike[2].padStart(2, '0');
+    const dd = (isoLike[3] || '1').padStart(2, '0');
+    return `${isoLike[1]}-${mm}-${dd}`;
+  }
+
+  // DD/MM/YYYY or D/M/YYYY or DD-MM-YYYY or D-M-YYYY
+  const dmyMatch = trimmed.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+  if (dmyMatch) {
+    const dd = dmyMatch[1].padStart(2, '0');
+    const mm = dmyMatch[2].padStart(2, '0');
+    return `${dmyMatch[3]}-${mm}-${dd}`;
   }
 
   // Year-only "2024" -> "2024-01-01"
@@ -56,12 +64,21 @@ export function toIsoDateString(dateStr) {
     return `${trimmed}-01-01`;
   }
 
-  // "9 Aug 2026" or "09 August 2026"
-  const dayMonthYear = trimmed.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  // "19th August 2026", "2 Feb 2026", "7th November 2026"
+  const dayMonthYear = trimmed.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$/i);
   if (dayMonthYear) {
     const mm = MONTH_NUM_MAP[dayMonthYear[2].toLowerCase()];
     if (mm) {
       return `${dayMonthYear[3]}-${mm}-${dayMonthYear[1].padStart(2, '0')}`;
+    }
+  }
+
+  // "Sep 16, 2026", "January 17, 2026", "September 16th, 2026"
+  const monthDayYear = trimmed.match(/^([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/i);
+  if (monthDayYear) {
+    const mm = MONTH_NUM_MAP[monthDayYear[1].toLowerCase()];
+    if (mm) {
+      return `${monthDayYear[3]}-${mm}-${monthDayYear[2].padStart(2, '0')}`;
     }
   }
 
@@ -84,12 +101,34 @@ export function toIsoDateString(dateStr) {
 }
 
 /**
- * Formats certificate dates into "D MMM YYYY" format (e.g. "9 Aug 2026").
+ * Converts single dates or date ranges into canonical ISO string(s).
+ * Ranges become "YYYY-MM-DD - YYYY-MM-DD".
  */
-export function formatCertificateDate(dateStr) {
+export function toIsoDateString(dateStr) {
   if (!dateStr) return '';
-  const iso = toIsoDateString(dateStr);
-  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const trimmed = String(dateStr).trim();
+
+  // "From <start> to <end>"
+  const fromToMatch = trimmed.match(/^from\s+(.+?)\s+to\s+(.+)$/i);
+  if (fromToMatch) {
+    const start = parseSingleIsoDate(fromToMatch[1]);
+    const end = parseSingleIsoDate(fromToMatch[2]);
+    return `${start} - ${end}`;
+  }
+
+  // "<start> - <end>" or "<start> — <end>" or "<start> to <end>"
+  const rangeMatch = trimmed.match(/^(.+?)\s+(?:-|–|—|to)\s+(.+)$/i);
+  if (rangeMatch) {
+    const start = parseSingleIsoDate(rangeMatch[1]);
+    const end = parseSingleIsoDate(rangeMatch[2]);
+    return `${start} - ${end}`;
+  }
+
+  return parseSingleIsoDate(trimmed);
+}
+
+function formatSingleIsoDate(isoStr) {
+  const match = String(isoStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (match) {
     const year = match[1];
     const monthIdx = parseInt(match[2], 10) - 1;
@@ -98,7 +137,23 @@ export function formatCertificateDate(dateStr) {
       return `${day} ${MONTH_ABBR[monthIdx]} ${year}`;
     }
   }
-  return String(dateStr).trim();
+  return String(isoStr).trim();
+}
+
+/**
+ * Formats certificate dates into "D MMM YYYY" (e.g. "9 Aug 2026")
+ * or "26 Sep 2026 - 16 Oct 2026" for ranges.
+ */
+export function formatCertificateDate(dateStr) {
+  if (!dateStr) return '';
+  const iso = toIsoDateString(dateStr);
+
+  if (iso.includes(' - ')) {
+    const [start, end] = iso.split(' - ');
+    return `${formatSingleIsoDate(start)} - ${formatSingleIsoDate(end)}`;
+  }
+
+  return formatSingleIsoDate(iso);
 }
 
 export const projectsData = [
@@ -399,12 +454,40 @@ export function normalizePortfolioData(portfolioData) {
       }
     : portfolioData.profile;
 
-  const stats = Array.isArray(portfolioData.stats)
+  // Strip Deep Learning from skills lists so it is only stated as upcoming study
+  const rawSkills = portfolioData.skills || {};
+  const cleanedLearning = Array.isArray(rawSkills.learning)
+    ? rawSkills.learning.filter((s) => !(s?.name || '').toLowerCase().includes('deep learning'))
+    : rawSkills.learning;
+  const cleanedAiAndMl = Array.isArray(rawSkills.detailed?.aiAndMl)
+    ? rawSkills.detailed.aiAndMl.filter((s) => !String(s).toLowerCase().includes('deep learning'))
+    : rawSkills.detailed?.aiAndMl;
+  const skills = portfolioData.skills
+    ? {
+        ...rawSkills,
+        learning: cleanedLearning,
+        detailed: rawSkills.detailed
+          ? {
+              ...rawSkills.detailed,
+              aiAndMl: cleanedAiAndMl,
+            }
+          : rawSkills.detailed,
+      }
+    : portfolioData.skills;
+
+  const languagesCount = skills?.detailed?.languages?.length ?? 3;
+
+  let stats = Array.isArray(portfolioData.stats)
     ? portfolioData.stats
         .filter((stat) => {
           const labelEn = (stat?.label?.en || '').toLowerCase();
           const labelAr = stat?.label?.ar || '';
-          return !labelEn.includes('experience') && !labelAr.includes('الخبرة');
+          return (
+            !labelEn.includes('experience') &&
+            !labelAr.includes('الخبرة') &&
+            !labelEn.includes('gpa') &&
+            !labelAr.includes('المعدل')
+          );
         })
         .map((stat) => {
           const labelEn = (stat?.label?.en || '').toLowerCase();
@@ -414,13 +497,24 @@ export function normalizePortfolioData(portfolioData) {
           if (stat?.key === 'certifications' || labelEn.includes('certif')) {
             return { ...stat, key: 'certifications', value: certifications.length };
           }
+          if (stat?.key === 'languages' || labelEn.includes('language')) {
+            return { ...stat, key: 'languages', value: languagesCount };
+          }
           return stat;
         })
     : portfolioData.stats;
 
+  if (Array.isArray(stats) && !stats.some((s) => s?.key === 'languages' || (s?.label?.en || '').toLowerCase().includes('language'))) {
+    stats = [
+      ...stats,
+      { key: 'languages', value: languagesCount, label: { en: 'Languages', ar: 'لغات' } },
+    ];
+  }
+
   return {
     ...portfolioData,
     profile,
+    skills,
     projects,
     certifications,
     stats,

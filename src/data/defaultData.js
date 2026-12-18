@@ -40,7 +40,7 @@ const defaultData = {
     { key: 'projects', value: projectsData.length, label: { en: 'Core Projects', ar: 'مشاريع رئيسية' } },
     { key: 'certifications', value: certificationsData.length, label: { en: 'Certifications', ar: 'شهادات معتمدة' } },
     { value: 25, label: { en: 'Technical Skills', ar: 'مهارات تقنية' } },
-    { value: 3.8, label: { en: 'Academic GPA', ar: 'المعدل التراكمي GPA' } },
+    { key: 'languages', value: 3, label: { en: 'Languages', ar: 'لغات' } },
   ],
 
   skills: {
@@ -55,19 +55,18 @@ const defaultData = {
       { name: 'Git & GitHub', level: 88, icon: 'git' },
     ],
     learning: [
-      { name: 'Machine Learning (Studying)', level: 65, icon: 'ml' },
-      { name: 'Deep Learning (Studying)', level: 45, icon: 'dl' },
+      { name: 'Machine Learning Fundamentals (Studying)', level: 65, icon: 'ml' },
       { name: 'Data Preprocessing (NumPy / pandas)', level: 75, icon: 'ml' },
       { name: 'scikit-learn', level: 65, icon: 'ml' },
     ],
     future: [
-      { name: 'Generative AI & LLMs', level: 40, icon: 'ai' },
-      { name: 'Production-Ready AI Solutions', level: 35, icon: 'dl' },
+      { name: 'Deep Learning (Next)', level: 30, icon: 'dl' },
+      { name: 'Generative AI & LLMs', level: 25, icon: 'ai' },
     ],
     detailed: {
       programmingLanguages: ['C', 'C++', 'Python', 'JavaScript', 'TypeScript', 'Dart'],
       webDevelopment: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Next.js', 'Tailwind CSS', 'Bootstrap'],
-      aiAndMl: ['scikit-learn', 'Machine Learning (Studying)', 'Deep Learning (Studying)', 'Data Preprocessing'],
+      aiAndMl: ['scikit-learn', 'Machine Learning Fundamentals', 'Data Preprocessing'],
       dataAndDatabases: ['Python', 'NumPy', 'pandas'],
       toolsAndTech: ['Git', 'GitHub', 'VS Code', 'Firebase', 'Vercel', 'Kaggle'],
       softSkills: {
@@ -186,8 +185,8 @@ const defaultData = {
         ],
       },
       description: {
-        en: 'Computer and Communications Engineering student at Mansoura National University with a solid foundation in frontend web development (React, HTML, CSS, JavaScript, Firebase) and working knowledge of Python, scikit-learn, pandas, and NumPy. Currently studying Machine Learning and Deep Learning, backed by hands-on web and embedded projects.',
-        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً عملياً في تطوير الواجهات الأمامية للويب (React و HTML و CSS و JavaScript و Firebase) ومعرفة عملية بـ Python و scikit-learn و pandas و NumPy. أدرس حالياً تعلم الآلة والتعلم العميق، مدعوماً بمشاريع تطبيقية في الويب والأنظمة المدمجة.',
+        en: 'Computer and Communications Engineering student at Mansoura National University with a solid foundation in frontend web development (React, HTML, CSS, JavaScript, Firebase) and working knowledge of Python, scikit-learn, pandas, and NumPy. Currently studying Machine Learning, next Deep Learning, backed by hands-on web and embedded projects.',
+        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً عملياً في تطوير الواجهات الأمامية للويب (React و HTML و CSS و JavaScript و Firebase) ومعرفة عملية بـ Python و scikit-learn و pandas و NumPy. أدرس حالياً تعلم الآلة، والخطوة القادمة التعلم العميق، مدعوماً بمشاريع تطبيقية في الويب والأنظمة المدمجة.',
       },
       quote: {
         en: 'Building intelligent solutions & robust web architectures',
@@ -196,15 +195,15 @@ const defaultData = {
     },
     about: {
       bio: {
-        en: 'Computer and Communications Engineering student at Mansoura National University with a solid foundation in frontend web development (React, HTML, CSS, JavaScript, Firebase) and working knowledge of Python, scikit-learn, pandas, and NumPy. Currently studying Machine Learning and Deep Learning, backed by hands-on web and embedded projects.',
-        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً عملياً في تطوير الواجهات الأمامية للويب (React و HTML و CSS و JavaScript و Firebase) ومعرفة عملية بـ Python و scikit-learn و pandas و NumPy. أدرس حالياً تعلم الآلة والتعلم العميق، مدعوماً بمشاريع تطبيقية في الويب والأنظمة المدمجة.',
+        en: 'Computer and Communications Engineering student at Mansoura National University with a solid foundation in frontend web development (React, HTML, CSS, JavaScript, Firebase) and working knowledge of Python, scikit-learn, pandas, and NumPy. Currently studying Machine Learning, next Deep Learning, backed by hands-on web and embedded projects.',
+        ar: 'طالب هندسة الحاسبات والاتصالات بجامعة المنصورة الأهلية، أمتلك أساساً عملياً في تطوير الواجهات الأمامية للويب (React و HTML و CSS و JavaScript و Firebase) ومعرفة عملية بـ Python و scikit-learn و pandas و NumPy. أدرس حالياً تعلم الآلة، والخطوة القادمة التعلم العميق، مدعوماً بمشاريع تطبيقية في الويب والأنظمة المدمجة.',
       },
       name: { en: 'Mustafa Ekramy Mohamed Abdel-Latif', ar: 'مصطفى إكرامي محمد عبد اللطيف' },
       university: { en: 'Mansoura National University', ar: 'جامعة المنصورة الأهلية' },
       faculty: { en: 'Faculty of Engineering', ar: 'كلية الهندسة' },
       location: { en: 'Damietta, Egypt', ar: 'دمياط، مصر' },
       department: { en: 'Computer and Communications Engineering', ar: 'هندسة الحاسبات والاتصالات' },
-      learning: { en: 'AI, Machine Learning & LLMs', ar: 'الذكاء الاصطناعي وتعلم الآلة والنماذج اللغوية' },
+      learning: { en: 'Currently studying Machine Learning, next Deep Learning', ar: 'أدرس حالياً تعلم الآلة، والخطوة القادمة التعلم العميق' },
       status: { en: 'Engineering Student & AI Explorer 🚀', ar: 'طالب هندسة وباحث في الذكاء الاصطناعي 🚀' },
     },
   },
